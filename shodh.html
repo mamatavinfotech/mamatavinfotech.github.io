@@ -332,7 +332,8 @@ const $=s=>document.querySelector(s);
 const xe=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fx=(v,d=2)=>v==null||!isFinite(v)?'—':v.toFixed(d);
 const KEY='desk_blank_v13';
-const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const STUDY=(()=>{try{return localStorage.getItem('study_cur')||''}catch{return ''}})();
+const store={get(k){try{return localStorage.getItem(k+STUDY)}catch{return null}},set(k,v){try{localStorage.setItem(k+STUDY,v)}catch{}}};
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const norm=s=>String(s||'').toLowerCase().replace(/[\s.,\-–()।'"]/g,'');
 const COLS=['--ek','--bh','--o2','--o4','--o5'],HEX=['#d9730d','#2563c9','#4f7f2f','#7030a0','#c00000'];
@@ -3171,4 +3172,40 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();p=e});
 addEventListener('appinstalled',()=>m.textContent='Installed. Now open the app from its icon.');
 d.querySelector('#inst').onclick=()=>{if(p){p.prompt();p=null}else m.textContent='In Chrome, tap ⋮ → Add to Home screen → Install. If already installed, open it from the icon. iPhone: in Safari, Share → Add to Home Screen.'};
 document.body.appendChild(d)})();
+</script>
+<script>
+/* अलग-अलग शोध और शोध का नाम */
+(function(){
+  const get=()=>{try{return JSON.parse(localStorage.getItem('study_list'))||[{id:'',n:'शोध 1'}]}catch{return [{id:'',n:'शोध 1'}]}};
+  const go=id=>{localStorage.setItem('study_cur',id);location.reload()};
+  function paint(){
+    const box=document.getElementById('admBox');if(!box||document.getElementById('stSel'))return;
+    const d=document.createElement('div');d.style.marginTop='12px';
+    d.innerHTML='<label>शोध का नाम सुधारें</label><input type="text" id="ttIn"><button type="button" id="ttSave">नाम सहेजें</button><hr><label>कौन-सा शोध खुला है</label><select id="stSel"></select><input type="text" id="stNew" placeholder="नए शोध का छोटा नाम" style="margin-top:6px"><button type="button" class="p" id="stAdd">नया खाली शोध बनाएँ</button>';
+    box.appendChild(d);
+    const sel=d.querySelector('#stSel');get().forEach(x=>sel.add(new Option(x.n,x.id,false,x.id===STUDY)));
+    sel.onchange=()=>go(sel.value);
+    d.querySelector('#ttIn').value=(S.project&&S.project.title)||'';
+    d.querySelector('#ttSave').onclick=()=>{const v=d.querySelector('#ttIn').value.trim();if(!v)return;S.project.title=v;if(UI.pf)UI.pf.title=v;persist();render();toast('नाम बदल गया')};
+    d.querySelector('#stAdd').onclick=()=>{const n=d.querySelector('#stNew').value.trim();if(!n){toast('नाम लिखें');return}const id='_'+Date.now().toString(36),l=get();l.push({id,n});localStorage.setItem('study_list',JSON.stringify(l));go(id)};
+  }
+  const old=render;render=function(){old.apply(this,arguments);paint()};
+  paint();
+})();
+</script>
+<script>
+/* यह शोध पूरा खाली करें (दो बार दबाने पर) */
+(function(){
+  function paint(){
+    const box=document.getElementById('admBox');if(!box||document.getElementById('wipe'))return;
+    const b=document.createElement('button');b.type='button';b.id='wipe';b.textContent='🗑️ यह शोध पूरा खाली करें';
+    b.style.cssText='display:block;margin:14px auto 0;color:#b00020;border-color:#b00020';
+    b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='पक्का? नाम, टूल और सारा डाटा मिटेगा। फिर दबाएँ';return}
+      const keys=Object.keys(localStorage).filter(k=>k!=='study_list'&&k!=='study_cur'&&(STUDY?k.endsWith(STUDY):!/_[a-z0-9]{8,}$/.test(k)||k===KEY));
+      keys.forEach(k=>localStorage.removeItem(k));location.reload()};
+    box.appendChild(b);
+  }
+  const old=render;render=function(){old.apply(this,arguments);paint()};
+  paint();
+})();
 </script>
