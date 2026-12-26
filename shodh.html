@@ -1,4 +1,4 @@
-<!doctype html><html data-theme="light"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html data-theme="light"><head><meta charset=utf8><link rel="manifest" href="shodh.json"><link rel="apple-touch-icon" href="shodh-192.png"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>डाइट शोध डेस्क</title>
 <meta name="claude:search" content="डाइट का सामान्य शोध डेस्क ऐप। शोध प्रस्ताव, टूल्स और सर्वेक्षक जोड़ें, डाटा भरें, प्री-रिपोर्ट, सर्वेक्षकवार व संयुक्त रिपोर्ट, प्रिंट और बैकअप। किसी भी शिक्षा सर्वे के लिए।">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -3158,10 +3158,15 @@ function lvl(){return store.get('shodh_line')||''}
 })();
 </script>
 
-<link rel="manifest" href="shodh.json"><link rel="apple-touch-icon" href="shodh-192.png">
+
 <script>
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();const b=document.createElement('button');b.textContent='📲 ऐप इंस्टॉल करें';
+(function(){
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;
+let p=null;const b=document.createElement('button');b.id='inst';b.type='button';b.textContent='📲 ऐप इंस्टॉल करें';
 b.style.cssText='position:fixed;right:10px;bottom:10px;z-index:9999;background:#1f3864;color:#fff;border:0;border-radius:99px;padding:10px 16px;font-weight:700';
-b.onclick=()=>{e.prompt();b.remove()};document.body.appendChild(b)});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();p=e});
+addEventListener('appinstalled',()=>b.remove());
+b.onclick=()=>{if(p){p.prompt();p=null}else alert('Chrome में ऊपर ⋮ दबाएँ, फिर “Add to Home screen” → “Install” चुनें। iPhone में Safari के Share → “Add to Home Screen” चुनें।')};
+document.body.appendChild(b)})();
 </script>

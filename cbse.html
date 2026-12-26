@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="utf-8"><script>var CBUPD_CV=19;</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="hi"><head><meta charset="utf-8"><link rel="manifest" href="cbse.json"><link rel="apple-touch-icon" href="cbse-192.png"><script>var CBUPD_CV=19;</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CBSE परीक्षा केंद्र 2027</title>
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--ink:#1e293b;--mu:#64748b;--bd:#e2e8f0;--ac:#1d4ed8;--ok:#16a34a;--bad:#dc2626;--yl:#facc15}
@@ -539,10 +539,15 @@ if(TMODE)teacherPage();else{tsStart();lkAutoStart(lkMk);lock()}
 }
 </script></body></html>
 
-<link rel="manifest" href="cbse.json"><link rel="apple-touch-icon" href="cbse-192.png">
+
 <script>
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();const b=document.createElement('button');b.textContent='📲 ऐप इंस्टॉल करें';
+(function(){
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;
+let p=null;const b=document.createElement('button');b.id='inst';b.type='button';b.textContent='📲 ऐप इंस्टॉल करें';
 b.style.cssText='position:fixed;right:10px;bottom:10px;z-index:9999;background:#0f766e;color:#fff;border:0;border-radius:99px;padding:10px 16px;font-weight:700';
-b.onclick=()=>{e.prompt();b.remove()};document.body.appendChild(b)});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();p=e});
+addEventListener('appinstalled',()=>b.remove());
+b.onclick=()=>{if(p){p.prompt();p=null}else alert('Chrome में ऊपर ⋮ दबाएँ, फिर “Add to Home screen” → “Install” चुनें। iPhone में Safari के Share → “Add to Home Screen” चुनें।')};
+document.body.appendChild(b)})();
 </script>
