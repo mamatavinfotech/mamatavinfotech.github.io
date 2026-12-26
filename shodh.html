@@ -3209,3 +3209,84 @@ document.body.appendChild(d)})();
   paint();
 })();
 </script>
+
+<script>
+/* किसी भी पुरानी फ़ाइल (.json / .csv / .xlsx) से डाटा लेना */
+(function(){
+const clean=v=>String(v==null?'':v).replace(/^'(?=[=+\-@])/,'').trim();
+const SCORE={'हाँ':1,'हां':1,'yes':1,'सही':1,'true':1,'नहीं':0,'no':0,'गलत':0,'false':0,'आंशिक':.5};
+const score=a=>{const k=a.toLowerCase();return k in SCORE?SCORE[k]:/^-?\d+(\.\d+)?$/.test(a)?+a:0};
+const RX={sv:/सर्वेक्षक|अवलोकनकर्ता|surveyor|observer/i,unit:/(विद्यालय|स्कूल|school).*(नाम|name)|^(विद्यालय|स्कूल|school)$/i,tool:/^(टूल|tool)$/i,n:/^प्रपत्र क्रम$/,qno:/^प्रश्न क्रमांक$/,q:/^प्रश्न( \/ जानकारी)?$/,sec:/^अनुभाग$/,ans:/^(चुना हुआ )?उत्तर$/,mark:/^अंक$/,block:/^(ब्लॉक|block)/i,group:/^(समूह|group)$/i,meta:/timestamp|समय|दिनांक|date|email|ईमेल|मोबाइल|mobile|फोन|नाम|name|आयु|पद|जिला|udise|कोड|score/i};
+let D,touched,stat;
+function begin(){D={project:{},ai:{},tools:{},surveyors:{},schools:{},sheets:{}};touched={};stat={skip:0,zero:false}}
+const all=c=>({...S[c],...D[c]});
+function findId(c,f){const e=Object.entries(all(c)).find(([,v])=>f(v));return e&&e[0]}
+function survey(name){name=name||'अन्य / अज्ञात';let id=findId('surveyors',v=>gn(v.name)===gn(name));if(!id){id=uid('sv');D.surveyors[id]={name,role:'',place:'',order:999}}return id}
+function school(name,sv,block,group){let id=findId('schools',v=>v.surveyor===sv&&gn(v.name)===gn(name));if(!id){id=uid('s');D.schools[id]={name:name.slice(0,100),block,group,surveyor:sv}}return id}
+function toolFor(id){if(!D.tools[id])D.tools[id]=clone(S.tools[id]);return D.tools[id]}
+function newTool(name){let id=findId('tools',t=>gn(t.name)===gn(name));if(id){toolFor(id);return id}id=uid('t');D.tools[id]={id,name:name.slice(0,80),kind:'questionnaire',respondent:'',sections:[],items:[],info:[],repeat:1,assumed:false,order:Date.now()};return id}
+function item(t,text,no,sec){let it=t.items.find(i=>gn(i.text)===gn(text));if(!it){let s=t.sections.findIndex(x=>x.name===sec);if(s<0){s=t.sections.length;t.sections.push({name:sec,rev:false})}it={id:uid('q'),no:no||String(t.items.length+1),text,sec:s,opts:[]};t.items.push(it)}return it}
+function answer(t,sh,it,a,mark){if(!a)return;let k=it.opts.findIndex(o=>gn(o.l)===gn(a)||gn(o.t||o.l)===gn(a));
+ if(k<0){const s=mark!==''&&!isNaN(mark)?+mark:score(a);if((mark===''||mark==null)&&!(a.toLowerCase() in SCORE)&&isNaN(a))stat.zero=true;k=it.opts.push({l:a,t:a,s})-1}sh.v[it.id]=k}
+function info(t,sh,label,val){if(!val)return;let f=t.info.find(f=>gn(f.label)===gn(label));if(!f){f={id:uid('f'),label,type:'text',opts:[]};t.info.push(f)}sh.info[f.id]=val}
+
+function table(R,name){
+ const h=R.findIndex((r,i)=>i<10&&r.some(c=>RX.unit.test(clean(c))));
+ if(h<0){stat.skip++;return}
+ const H=R[h].map(clean),col=x=>H.findIndex(v=>RX[x].test(v)),rows=R.slice(h+1).filter(r=>r.some(clean));
+ const c={};for(const k in RX)c[k]=col(k);
+ const g=(r,k)=>c[k]<0?'':clean(r[c[k]]);
+ if(c.tool>=0&&c.ans>=0&&c.q>=0){ /* लंबा रूप: ऐप का अपना CSV */
+  for(const r of rows){const un=g(r,'unit'),tn=g(r,'tool'),q=g(r,'q');if(!un||!tn||!q){stat.skip++;continue}
+   const tid=newTool(tn),t=D.tools[tid],sid=school(un,survey(g(r,'sv')),g(r,'block'),g(r,'group')),n=parseInt(g(r,'n'),10)||1,key=sid+'_'+tid+'_'+n,
+    sh=D.sheets[key]||(D.sheets[key]={school:sid,tool:tid,n,v:{},info:{},at:Date.now()});
+   if(/^परिचय:/.test(q))info(t,sh,q.replace(/^परिचय:\s*/,''),g(r,'ans'));else answer(t,sh,item(t,q,g(r,'qno'),g(r,'sec')||'सामान्य'),g(r,'ans'),g(r,'mark'));
+   t.repeat=Math.max(t.repeat,Math.min(60,n))}
+  return}
+ /* चौड़ा रूप: Google Form / Excel, एक पंक्ति = एक प्रपत्र */
+ const cols=H.map((v,i)=>i).filter(i=>H[i]&&![c.sv,c.unit,c.block,c.group].includes(i));
+ const isQ=i=>{const vs=rows.map(r=>clean(r[i])).filter(Boolean);return vs.length&&!RX.meta.test(H[i])&&new Set(vs).size<=8&&vs.every(v=>v.length<80)};
+ const qs=cols.filter(isQ);if(!qs.length){stat.skip++;return}
+ const old=Object.keys(S.tools).find(k=>qs.filter(i=>S.tools[k].items.some(x=>gn(x.text)===gn(H[i]))).length*2>=qs.length);
+ const tid=old||newTool(name),t=toolFor(tid),count={};
+ for(const r of rows){const un=g(r,'unit');if(!un){stat.skip++;continue}
+  const sid=school(un,survey(g(r,'sv')),g(r,'block'),g(r,'group')),n=count[sid]=(count[sid]||0)+1,sh={school:sid,tool:tid,n,v:{},info:{},at:Date.now()};
+  for(const i of cols){const a=clean(r[i]);if(qs.includes(i))answer(t,sh,item(t,H[i],'','सामान्य'),a,'');else if(!/timestamp|email|ईमेल/i.test(H[i]))info(t,sh,H[i],a)}
+  D.sheets[sid+'_'+tid+'_'+n]=sh;t.repeat=Math.max(t.repeat,Math.min(60,n))}
+}
+const objRows=a=>{const H=[...new Set(a.flatMap(Object.keys))];return[H,...a.map(o=>H.map(k=>o[k]))]};
+function jsonTables(o,name){
+ if(Array.isArray(o)){const a=o.filter(x=>x&&typeof x==='object'&&!Array.isArray(x));if(a.length)table(objRows(a),name)}
+ else if(o&&typeof o==='object')for(const[k,v]of Object.entries(o))jsonTables(v,name+' '+k)}
+function loadXLSX(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
+async function one(f){
+ const base=f.name.replace(/\.[^.]+$/,'');
+ if(/\.json$/i.test(f.name)){const o=JSON.parse((await f.text()).replace(/^\uFEFF/,''));
+  const data=o&&o.data&&o.data.tools?o.data:o&&o.tools&&o.sheets?o:null;
+  const b=data&&validBackup({app:'shodh-desk',data:Object.assign({},data)});
+  if(b){if(b.project&&Object.keys(b.project).length)D.project=b.project;if(b.ai.text)D.ai=b.ai;for(const c of COLL)Object.assign(D[c],b[c])}else jsonTables(o,base)}
+ else if(/\.csv$/i.test(f.name))table(csvRows(await f.text()),base);
+ else if(/\.xlsx?$/i.test(f.name)){await loadXLSX();const w=XLSX.read(await f.arrayBuffer());
+  for(const s of w.SheetNames)table(XLSX.utils.sheet_to_json(w.Sheets[s],{header:1,raw:false,defval:''}),w.SheetNames.length>1?base+' '+s:base)}
+ else throw new Error('type')}
+let report='';
+async function take(files){
+ begin();const bad=[];
+ for(const f of files){try{await one(f)}catch(e){bad.push(f.name)}}
+ const n=Object.keys(D.sheets).length,nt=Object.keys(D.tools).length;
+ if(!n&&!nt){report='इन फ़ाइलों से डाटा नहीं मिला। शीट में विद्यालय के नाम वाला कॉलम होना चाहिए।';return render()}
+ await restoreData(D,false);
+ if(/रुक गया/.test(UI.msg)){report=UI.msg;return render()}
+ report='फ़ाइल से लिया: '+nt+' टूल, '+Object.keys(D.schools).length+' नए विद्यालय, '+n+' प्रपत्र।'+(bad.length?' नहीं पढ़ी गईं: '+bad.join(', ')+'।':'')+(stat.skip?' कुछ पंक्तियाँ/शीट छोड़ी गईं: '+stat.skip+'।':'')+(stat.zero?' ध्यान दें: कुछ विकल्पों के अंक 0 रखे गए हैं। विश्लेषण से पहले “टूल्स” में अंक जाँचें।':'');
+ render()}
+const bar=document.createElement('div');bar.className='card';bar.style.cssText='margin:10px;border:2px solid var(--o2)';
+function paint(){bar.innerHTML='<h3>📂 पुरानी फ़ाइल से डाटा लें</h3><div class="mut">.json, .csv या Excel फ़ाइल चुनें (एक साथ कई भी)</div><label class="cam fbtn">📁 फ़ाइल चुनें<input type="file" id="anyfile" multiple accept=".json,.csv,.xlsx,.xls" hidden></label>'+(report?'<div class="note">'+xe(report)+'</div>':'')}
+bar.addEventListener('change',e=>{e.stopPropagation();const f=[...e.target.files];if(f.length)take(f)});
+document.body.insertBefore(bar,document.body.firstChild);
+const old=render;render=function(){old.apply(this,arguments);bar.hidden=!(UI.tab==='home'||!Object.keys(S.sheets).length||report);paint()};
+render();
+window.__any={table,begin,get D(){return D}};
+})();
+</script>
+
+<footer style="text-align:center;padding:14px;font-size:13px">Built by अशोक कुमार शर्मा, वरिष्ठ अध्यापक, SVGMS चौहटन 9828084060</footer>
