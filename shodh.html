@@ -3164,8 +3164,8 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 (function(){
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;
 let p=null;const d=document.createElement('div');d.id='gate';
-d.style.cssText='position:fixed;inset:0;z-index:99999;background:#5a0f18;color:#f3d58c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font:16px/1.5 sans-serif';
-d.innerHTML='<img src="shodh-192.png" alt="" width="96" height="96" style="border-radius:20px"><b style="font-size:1.4rem">Research Desk</b><button type="button" id="inst" style="background:#1f3864;color:#fff;border:1px solid #d9b25f;border-radius:99px;padding:14px 28px;font-weight:700;font-size:1.1rem">📲 Install</button><div id="msg">After installing, open the app from its icon on your phone.</div><a href="index.html#download" style="color:#f3d58c">← Back</a>';
+d.style.cssText='position:fixed;inset:0;z-index:99999;background:#f7f9fd;color:#1c2340;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font:16px/1.5 sans-serif';
+d.innerHTML='<img src="shodh-192.png" alt="" width="96" height="96" style="border-radius:20px"><b style="font-size:1.4rem">Research Desk</b><button type="button" id="inst" style="background:#1f3864;color:#fff;border:1px solid #cfd6ee;border-radius:99px;padding:14px 28px;font-weight:700;font-size:1.1rem">📲 Install</button><div id="msg">After installing, open the app from its icon on your phone.</div><a href="index.html#download" style="color:#1c2340">← Back</a>';
 const m=d.querySelector('#msg');
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();p=e});
 addEventListener('appinstalled',()=>m.textContent='Installed. Now open the app from its icon.');
