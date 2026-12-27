@@ -13,9 +13,9 @@ async function link(){const q=new URLSearchParams(location.hash.slice(1)),k=q.ge
  if(!/^[0-9a-f]{32}$/.test(k)||!/^[\w-]{10,200}$/.test(u||"")||await sha(u)!==PIN)throw Error("यह लिंक सही नहीं है। भेजने वाले से नया लिंक माँगें।");
  L.setItem("tdCfg",JSON.stringify({u:"https://script.google.com/macros/s/"+u+"/exec",k}));L.removeItem("tdOff")}
 async function get(c){const j=await(await fetch(c.u,{method:"POST",body:JSON.stringify({key:c.k,act:"upd",have:0})})).json();if(!j.ok)throw Error(j.err=="KEY"?"यह लिंक बंद कर दिया गया है।":"अभी नहीं खुल पाया, थोड़ी देर बाद कोशिश करें।");if(!/id="jsa"/.test(j.html||"")||!/<\/html>\s*$/.test(j.html))throw Error("ऐप अभी तैयार नहीं है।");L.setItem("tdApp",j.html);L.setItem("tdAppV",String(j.ver))}
-function run(c){L.setItem("tdTry",g("tdAppV"));const cfg=JSON.stringify(c).replace(/</g,"\\u003c"),h=g("tdApp").replace('id="cfg">null<',()=>'id="cfg">'+cfg+"<").replace("</head>",()=>'<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#eaf2fd"><script>window.tdQ=1<'+"/script></head>");document.open();document.write(h);document.close()}
+function run(c){L.setItem("tdTry",g("tdAppV"));const cfg=JSON.stringify(c).replace(/</g,"\\u003c"),h=g("tdApp").replace('id="cfg">null<',()=>'id="cfg">'+cfg+"<").replace("</head>",()=>'<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#eaf2fd"><script>window.tdQ=1;addEventListener("hashchange",()=>/^#k=/.test(location.hash)&&location.reload())<'+"/script></head>");document.open();document.write(h);document.close()}
 async function start(){say("ऐप खुल रही है…");try{await link();if(g("tdOff"))return say("यह लिंक बंद कर दिया गया है। नया लिंक भेजने वाले से माँगें।");const c=JSON.parse(g("tdCfg")||"null");if(!c)return say("ऐप खोलने के लिए आपको भेजा गया लिंक दबाएँ।");
  if(!g("tdApp")){say("पहली बार ऐप मोबाइल में रखी जा रही है…");await get(c)}else if(g("tdTry")&&g("tdTry")==g("tdAppV")&&navigator.onLine)await get(c).catch(()=>{});
  run(c)}catch(e){say(e instanceof TypeError?"इंटरनेट नहीं है। पहली बार खोलने के लिए इंटरनेट चालू करें।":e.message,true)}}
-$("b").onclick=start;start()})();
+$("b").onclick=start;addEventListener("hashchange",()=>/^#k=/.test(location.hash)&&location.reload());start()})();
 </script></body></html>
