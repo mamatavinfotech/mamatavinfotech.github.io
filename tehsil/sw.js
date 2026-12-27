@@ -1,5 +1,5 @@
 /* तहसील ऐप: ढाँचा और अक्षर मोबाइल में, ताकि बिना इंटरनेट भी तुरंत खुले */
-const C='tehsil-1',S=['./','manifest.json','icon-192.png','icon-512.png'],H=/^(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com)$/;
+const C='tehsil-2',S=['./','manifest.json','icon-192.png','icon-512.png'],H=/^(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com)$/;
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(S)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('tehsil-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET'||u.pathname.endsWith('/ok.json'))return;

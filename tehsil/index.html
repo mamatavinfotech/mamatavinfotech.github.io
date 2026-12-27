@@ -2,8 +2,8 @@
 <html lang="hi"><head><meta charset="utf-8"><title>तहसील धोरीमन्ना</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#eaf2fd">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f7f8fa;color:#26304a;font:18px/1.6 system-ui,sans-serif;text-align:center}div{padding:28px;max-width:420px}img{width:84px;border-radius:20px}button{font:inherit;font-weight:600;margin-top:14px;padding:9px 22px;border-radius:14px;border:1px solid #b9cfee;background:#e6effc;color:#1f4f8f}</style></head>
-<body><div><img src="icon-192.png" alt=""><h2>तहसील धोरीमन्ना</h2><p id="m">ऐप खुल रही है…</p><button id="b" hidden>फिर से कोशिश करें</button></div>
+<style id="lst">#lw{min-height:100vh;display:grid;place-items:center;background:#f7f8fa;color:#26304a;font:18px/1.6 system-ui,sans-serif;text-align:center}#lw>div{padding:28px;max-width:420px}#lw img{width:84px;border-radius:20px}#lw button{font:inherit;font-weight:600;margin-top:14px;padding:9px 22px;border-radius:14px;border:1px solid #b9cfee;background:#e6effc;color:#1f4f8f}</style></head>
+<body style="margin:0"><div id="lw"><div><img src="icon-192.png" alt=""><h2>तहसील धोरीमन्ना</h2><p id="m">ऐप खुल रही है…</p><button id="b" hidden>फिर से कोशिश करें</button></div></div>
 <script>
 /* खाली ढाँचा: इसमें कोई डाटा, लिंक या गुप्त शब्द नहीं है। ऐप और डाटा मोबाइल में रखे रहते हैं। */
 (()=>{const PIN="040b634e8499ea3f33f7a244b71168aa14042200c296661fedab837b9d2d236d",L=localStorage,g=k=>L.getItem(k)||"",$=i=>document.getElementById(i),say=(t,b)=>{$("m").textContent=t;$("b").hidden=!b};
@@ -16,6 +16,7 @@ async function get(c){const j=await(await fetch(c.u,{method:"POST",body:JSON.str
 function run(c){L.setItem("tdTry",g("tdAppV"));const cfg=JSON.stringify(c).replace(/</g,"\\u003c"),h=g("tdApp").replace('id="cfg">null<',()=>'id="cfg">'+cfg+"<").replace("</head>",()=>'<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#eaf2fd"><script>window.tdQ=1;addEventListener("hashchange",()=>/^#k=/.test(location.hash)&&location.reload())<'+"/script></head>");document.open();document.write(h);document.close()}
 async function start(){say("ऐप खुल रही है…");try{await link();if(g("tdOff"))return say("यह लिंक बंद कर दिया गया है। नया लिंक भेजने वाले से माँगें।");const c=JSON.parse(g("tdCfg")||"null");if(!c)return say("ऐप खोलने के लिए आपको भेजा गया लिंक दबाएँ।");
  if(!g("tdApp")){say("पहली बार ऐप मोबाइल में रखी जा रही है…");await get(c)}else if(g("tdTry")&&g("tdTry")==g("tdAppV")&&navigator.onLine)await get(c).catch(()=>{});
- run(c)}catch(e){say(e instanceof TypeError?"इंटरनेट नहीं है। पहली बार खोलने के लिए इंटरनेट चालू करें।":e.message,true)}}
+ /* पेज पूरा पढ़ा जाने के बाद ही बदलो, नहीं तो ऐप इसी पेज के अंदर जुड़ जाती है */
+ if(document.readyState=="loading")await new Promise(r=>addEventListener("DOMContentLoaded",r,{once:true}));await new Promise(r=>setTimeout(r));run(c)}catch(e){say(e instanceof TypeError?"इंटरनेट नहीं है। पहली बार खोलने के लिए इंटरनेट चालू करें।":e.message,true)}}
 $("b").onclick=start;addEventListener("hashchange",()=>/^#k=/.test(location.hash)&&location.reload());start()})();
 </script></body></html>
