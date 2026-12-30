@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<title>जनगणना क्विज़ 2027</title>
+<meta name="description" content="जनगणना 2027 के प्रगणकों के अभ्यास के लिए 536 सवालों का खेल। यह सरकारी ऐप नहीं है।">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#26437f"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1c2740;--mute:#55607a;--indigo:#26437f;--madder:#a63d27;--sand:#f6e3c4;--line:#dfe3ec;--ok:#1f6b3f;--okbg:#e6f4ea;--nobg:#fbe9e4}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Mukta,"Noto Sans Devanagari",sans-serif;overflow-x:clip;color-scheme:light}
+h1,h2,h3{font-family:"Baloo 2",Mukta,sans-serif;font-weight:700;line-height:1.25;margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;text-align:start}
+:focus-visible{outline:3px solid #e39b2f;outline-offset:2px}
+ul,ol{margin:0;padding-inline-start:1.25em}li{margin:5px 0}
+.wrap{max-width:720px;margin:auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#home{min-height:100dvh;display:flex;flex-direction:column;max-width:720px;margin:auto}
+.scene{position:relative;background:#fdeed6;overflow:hidden;flex:0 0 auto}
+.scene svg{display:block;width:100%;height:clamp(138px,19dvh,190px)}
+.scene h1{position:absolute;inset:10px 16px auto;font-size:32px;line-height:1.1;color:var(--indigo)}
+.scene p{position:absolute;inset:47px 16px auto;margin:0;font-size:14px;color:#5d3a1c}
+#home .score{margin:-20px 14px 0;position:relative;border:2px solid var(--indigo);background:#fff;padding:6px 12px}
+.tiles{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(60px,1fr);gap:8px;padding:10px 14px}
+.tiles button{border-radius:14px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;font-weight:600;font-size:15px;line-height:1.2}
+.tiles svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tiles button:active{transform:scale(.96)}
+#home .tiles{gap:7px}#home .tiles button{font-size:14.5px;padding:4px 2px}.top{display:flex;align-items:center;gap:7px}#home .top>svg{width:22px;height:22px}
+footer{background:var(--indigo);color:#fff;text-align:center;font-size:13px;line-height:1.5;padding:7px 10px}footer a{color:#fff}
+</style>
+<main id="home">
+ <div class="scene"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <circle cx="338" cy="42" r="20" fill="#f3b04c"/><path d="M0 108Q70 78 150 100T300 92T400 100V150H0Z" fill="#efcf9b"/><path d="M0 122Q90 104 190 120T400 114V150H0Z" fill="#e2b473"/>
+  <g stroke="#7b4a24" stroke-width="3" fill="none" stroke-linecap="round"><path d="M296 118V88M296 98l-9-9M296 94l9-9"/></g><g fill="#5f8a4e"><ellipse cx="296" cy="80" rx="22" ry="10"/><ellipse cx="284" cy="87" rx="12" ry="7"/><ellipse cx="309" cy="86" rx="12" ry="7"/></g>
+  <path d="M196 88h62v34h-62z" fill="#c9694b"/><path d="M191 82h72v8h-72z" fill="#8f3a24"/><path d="M220 101h14v21h-14z" fill="#26437f"/><path d="M203 98h10v10h-10zM241 98h10v10h-10z" fill="#fdeed6"/>
+  <path d="M322 100h42v23h-42z" fill="#d79a5b"/><path d="M314 102L343 74l29 28z" fill="#a9793f"/><path d="M337 108h12v15h-12z" fill="#5a3416"/>
+  <g font-family="Mukta,sans-serif" font-weight="700" font-size="10" fill="#fff"><text x="221" y="98">10</text></g><text x="351" y="118" font-family="Mukta,sans-serif" font-weight="700" font-size="7.5" fill="#7c1f10">10/1</text>
+  <g><circle cx="163" cy="88" r="6" fill="#8a5636"/><path d="M157 86q6-9 12 0z" fill="#a63d27"/><path d="M155 96q8-4 16 0l1 17h-18z" fill="#26437f"/><path d="M157 113h5v13h-5zM165 113h5v13h-5z" fill="#3b2a20"/><path d="M170 99l10 5" stroke="#8a5636" stroke-width="3" stroke-linecap="round"/><path d="M177 98h9v12h-9z" fill="#fff" stroke="#26437f"/></g>
+ </svg><h1>जनगणना क्विज़</h1><p>2027 · खेल-खेल में तैयारी (सरकारी ऐप नहीं)</p><button id="dl" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>डाउनलोड</button></div>
+ <div id="score"></div>
+ <nav class="tiles" id="tiles"></nav>
+ <footer>ममत्व इन्फोटेक · फाउंडर एंड प्रोप्राइटर पीयूष कुमार शर्मा<br><a href="tel:9256523311">9256523311</a> · <a href="mailto:mamatavinfotech@gmail.com">mamatavinfotech@gmail.com</a></footer>
+</main>
+
+<style>
+#page{min-height:100dvh;padding-bottom:84px}
+.bar{position:sticky;top:0;z-index:5;background:var(--indigo);color:#fff}
+.bar .wrap{display:flex;align-items:center;gap:4px;padding:4px 6px}
+.bar h2{flex:1;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{width:44px;height:44px;display:grid;place-items:center;border-radius:10px}.bar svg,.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#body{padding:14px 14px 0}
+.sec{font-size:18px;margin:18px 0 8px}
+.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.qgrid button{border-radius:12px;padding:6px 3px;min-height:68px;text-align:center;font-size:13px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.qgrid b{font:700 21px/1.1 "Baloo 2",Mukta}
+.ask{border-radius:16px;padding:14px 16px}.ask p{margin:0;font-weight:600;font-size:19px;line-height:1.45}.ask small{display:block;font-size:14px;margin-bottom:2px}
+.for{margin:12px 0 0}.for b{color:var(--indigo)}
+.warn{background:var(--nobg);border-radius:14px;padding:10px 14px;margin-top:14px}.warn h3{color:var(--madder);font-size:17px}
+.how{margin-top:14px}.how h3{font-size:17px;color:var(--ok)}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 16px;border-radius:12px;background:var(--indigo);color:#fff;font-weight:600}
+.btn.lt{background:#e8edf8;color:var(--indigo)}
+.ref{display:inline-flex;align-items:center;min-height:36px;padding:2px 12px;border-radius:18px;background:#fff6e4;color:#6d4207;font-size:14px;font-weight:600;border:1px solid #ecd2a0}
+details{border:1px solid var(--line);border-radius:14px;margin:8px 0;background:#fff}
+summary{padding:11px 40px 11px 14px;font-weight:600;cursor:pointer;list-style:none;position:relative;min-height:46px}summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:17px;top:18px;width:9px;height:9px;border:solid var(--indigo);border-width:0 2.500px 2.500px 0;transform:rotate(45deg)}
+details[open]>summary::after{transform:rotate(225deg);top:22px}details[open]>summary{color:var(--indigo)}
+.ans{padding:0 14px 12px}.ans p{margin:0 0 8px}
+.codes{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.codes div{display:grid;grid-template-columns:52px 1fr;align-items:center;padding:7px 10px;border-top:1px solid var(--line)}.codes div:first-child{border-top:0}
+.codes b{font:700 19px/1 "Baloo 2",Mukta;color:var(--madder)}
+.list{display:grid;gap:9px}.list button{border-radius:14px;padding:11px 14px;background:#eef2fb;display:block;width:100%}.list b{display:block;font-size:17px;line-height:1.3}.list span{font-size:14px;color:var(--mute)}
+.opt{display:grid;gap:9px;margin-top:14px}.opt button{min-height:50px;padding:10px 16px;border-radius:14px;background:#eef2fb;font-weight:600;border:2px solid transparent}.opt button:active{border-color:var(--indigo)}
+.trail{font-size:14px;color:var(--mute);margin:0 0 12px;padding:0;list-style:none}.trail b{color:var(--ink)}
+.big{font:700 22px/1.35 "Baloo 2",Mukta;margin:4px 0}
+.res{border-radius:18px;padding:18px 16px}.res h3{font-size:23px}.res p{margin:8px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:5px 0 12px}.chips button{min-height:44px;padding:5px 14px;border-radius:22px;background:#eef1f6;font-weight:600;font-size:16px}.chips button[aria-pressed=true]{background:var(--indigo);color:#fff}
+.lab{font-weight:600;font-size:15px;color:var(--mute)}
+.g40{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}.g40 button{aspect-ratio:1;border-radius:10px;font:700 17px/1 "Baloo 2",Mukta;text-align:center;background:#f0f1f4;color:#8d93a3;text-decoration:line-through}.g40 .y{background:var(--ok);color:#fff;text-decoration:none}
+.field{display:flex;align-items:flex-end;gap:8px;margin:6px 0 10px}input{width:100%;min-height:48px;border:2px solid #c5cde0;border-radius:12px;padding:6px 12px;font-size:18px;background:#fff}input:focus{border-color:var(--indigo);outline:0}
+.out{background:var(--okbg);color:var(--ok);border-radius:14px;padding:12px 14px;font:700 21px/1.35 "Baloo 2",Mukta}.out small{display:block;font:400 15px/1.45 Mukta;color:var(--ink)}.out.no{background:var(--nobg);color:var(--madder)}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;position:relative;padding-inline-start:38px;margin:9px 0;min-height:28px}.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:var(--indigo);color:#fff;text-align:center;font:700 16px/28px "Baloo 2",Mukta}
+.ck label{display:flex;gap:12px;align-items:center;min-height:46px;padding:5px 12px;border-radius:12px;background:#f3f5fa;margin:6px 0;cursor:pointer}.ck input{width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--ok)}.ck :checked+span{color:var(--ok);font-weight:600}
+.say{background:#fff6e4;border-radius:14px;padding:12px 14px;margin:0 0 8px;font-weight:600}
+.nav2{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);z-index:4}.nav2 .wrap{display:flex;gap:10px;padding:8px 14px}.nav2 .btn{flex:1;font-size:16px;padding:6px 8px}
+.pdfs{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.pdfs button{border-radius:14px;padding:10px 12px;background:#eef2fb;min-height:66px;font-weight:600;line-height:1.25;font-size:16px}.pdfs small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.sl{overflow:auto;border-radius:10px;border:1px solid var(--line);background:#f2f3f6;margin:0 -8px}.sl>div{aspect-ratio:900/506;width:100%;background-repeat:no-repeat;background-size:200% 600%}.sl.z>div{width:230%}
+.prog{height:10px;border-radius:6px;background:#e5e9f2;overflow:hidden;margin:2px 0 14px}.prog i{display:block;height:100%;background:#e39b2f;transition:width .3s}
+.opt .right{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.opt .wrong{background:var(--nobg);border-color:var(--madder);color:var(--madder)}
+.score{display:flex;align-items:center;gap:12px;background:#fff6e4;border-radius:16px;padding:9px 12px;margin-bottom:12px}.score>div{flex:1}.score b{display:block;font:700 21px/1.2 "Baloo 2",Mukta;color:var(--indigo)}.score span{font-size:15px}.score button{width:44px;height:44px;display:grid;place-items:center;color:var(--indigo)}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;line-height:18px}.pdfs .tag{display:flex;margin-top:3px}.tiles .tag svg,.mdl{flex:none;stroke:none}.tiles .tag svg{width:18px;height:18px}
+.mrow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 6px;text-align:center}.mrow b,.mrow small{display:block;font-size:13px;line-height:1.3}
+.sheet{position:fixed;inset:auto 0 0;z-index:6;padding:12px 14px 14px;border-radius:20px 20px 0 0;box-shadow:0 -6px 24px #1c274033;animation:up .22s}.sheet.yes{background:#dff2e4}.sheet.no{background:#fde8d9}@keyframes up{from{transform:translateY(60px)}}
+.say2{display:flex;gap:12px;align-items:center}.say2 b{display:block;font:700 20px/1.3 "Baloo 2",Mukta}.sheet.yes b{color:var(--ok)}.sheet.no b{color:var(--madder)}.say2 span{display:block;font-size:16px;line-height:1.4}.say2 .new{font-weight:700;color:#8a5a00}
+.cam{width:84px;flex:none}.cam .hd{transform-origin:66px 42px}.nod .hd{animation:nod .5s 3 alternate}.hop{animation:hop .35s 3 alternate}@keyframes nod{to{transform:rotate(13deg)}}@keyframes hop{to{transform:translateY(-7px)}}
+.sym{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:13px;line-height:1.25}.sym svg{width:56px;height:46px;display:block;margin:auto;fill:none;stroke:var(--ink);stroke-width:2}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}#fx i{position:absolute;top:-20px;width:10px;height:14px;animation:fall 1.9s linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(700deg)}}
+.none{background:var(--nobg);border-radius:14px;padding:12px 14px}
+</style>
+<main id="page" hidden>
+ <header class="bar"><div class="wrap"><button id="back" aria-label="पीछे"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="ttl"></h2><button data-go="home" aria-label="मुख्य पृष्ठ"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button></div></header>
+ <div id="body" class="wrap"></div>
+</main>
+<div id="ins" class="sheet yes" role="dialog" aria-label="ऐप डाउनलोड करें" hidden><div class="wrap"><div class="say2"><img src="icon-192.png" width="60" height="60" alt="" style="border-radius:14px;flex:none"><div><b>ऐप मोबाइल में डाउनलोड करें</b><span id="insT">एक बार डाउनलोड के बाद बिना इंटरनेट भी चलेगी।</span></div></div><div class="act" style="flex-wrap:nowrap"><button class="btn lt" id="insNo">अभी खेलें</button><button class="btn" id="insYes" style="flex:1">डाउनलोड करें</button></div><p class="lab" style="margin:8px 0 0;font-size:14px;font-weight:400">ऐप बनाने वाले को केवल गिनती दिखती है: कितनों ने खोली, डाउनलोड की और खेली। आपका नाम या नंबर दर्ज नहीं होता।</p></div></div>
+<style>[hidden]{display:none!important}#dl{position:absolute;top:10px;right:12px;display:flex;align-items:center;gap:4px;min-height:44px;padding:4px 14px 4px 10px;border-radius:22px;background:var(--ok);color:#fff;font-weight:600;font-size:15px}#dl .i{width:20px;height:20px}</style>
+<div id="fx" aria-hidden="true"></div>
+
+<script src="data.js"></script>
+<script src="quiz.js"></script>
+<script src="quiz2.js"></script>
+<script src="ginti.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), body=$('body');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('jankhel.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('jankhel.'+k,JSON.stringify(v))}catch{}}};
+const go=h=>{location.hash=h==='home'?'home':h};
+const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+const src=r=>{const[k,p]=r.split(':');return `<p class="lab" style="margin:0">स्रोत: PDF ${k} (${esc(PDFS[k][0])}), स्लाइड ${+p}</p>`};
+const codeBox=c=>`<div class="codes">${c.rows.map(r=>`<div><b>${r[0]}</b><span>${esc(r[1])}</span></div>`).join('')}</div>${c.note?`<p class="lab">${esc(c.note)}</p>`:''}`;
+const grp=n=>GROUPS.find(g=>g[1].includes(n));
+
+/* सवाल जिन पर टिकी स्थिति — पन्ना ताज़ा होने पर भी बनी रहे */
+let S={v:3,quiz:null};
+const IC={
+q:'<path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/>',d:'<path d="M12 3v5M12 8L5 14M12 8l7 6M3 14h5v5H3zM16 14h5v5h-5z"/>',w:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M17 7c0-3 4-3 4 0 0 2-2 2-2 4M19 14.500v.1"/>',
+c:'<path d="M4 6h3M4 12h3M4 18h3M11 6h9M11 12h9M11 18h9"/>',f:'<path d="M13 2L5 13h6l-1 9 8-12h-6z"/>',a:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15h6"/>',
+m:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',p:'<path d="M7 2h10v20H7zM11 19h2"/>',s:'<path d="M3 4h18v12H3zM8 20h8M12 16v4M9 10l2 2 4-4"/>',
+b:'<path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/>',t:'<path d="M4 4h16v11H11l-5 5v-5H4zM8 8h8M8 11h5"/>',k:'<path d="M4 4h16v16H4zM8 12l3 3 5-6"/>',z:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 14v4M8 20h8"/>',
+l:'<path d="M12 3v17M7 20h10M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z"/>',i:'<path d="M3 5h18v12H3zM10 8.500v5l4-2.500zM8 21h8"/>'};
+/* ---- खेल: अंक, तमगे, दौर ---- */
+const hid=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
+const P=Object.assign({pts:0,m:{}},store.get('khel',{}));const saveP=()=>store.set('khel',P);
+let muted=store.get('mute',false);const mute=()=>muted;
+const ALLK=Object.keys(QUIZ).map(k=>/^\d+$/.test(k)?+k:k);
+const done=K=>{let a=0,b=0;for(const k of K||ALLK)for(const c of QUIZ[k]){b++;if(P.m[hid(c[0])])a++}return{a,b}};
+const lvl=K=>{const d=done(K),r=d.a/d.b;return r>=1?3:r>=2/3?2:r>=1/3?1:0};
+const rank=()=>{let n=RANKS[0][1],x=0;for(const r of RANKS){if(P.pts>=r[0])n=r[1];else{x=r[0];break}}return{n,x}};
+const medal=(v,w)=>{const c=[['#e4e7ee','#b9bfcc'],['#d99a63','#9a5b26'],['#cfd6df','#7e8a99'],['#f4c542','#a87708']][v];return `<svg class="mdl" width="${w}" height="${w}" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 2h8l3 13h-6zM29 2h-8l-3 13h6z" fill="${v?'#a63d27':'#d5d9e2'}"/><circle cx="20" cy="25" r="12.5" fill="${c[0]}" stroke="${c[1]}" stroke-width="2"/><path d="M20 17.500l2.3 4.8 5.2.7-3.8 3.6.9 5.2-4.6-2.5-4.6 2.5.9-5.2-3.8-3.6 5.2-.7z" fill="${c[1]}"/></svg>`};
+const tag=(K,s)=>{if(!K)return'';const d=done(K),v=lvl(K);return `<span class="tag">${v?medal(v,18):''}${d.a}/${d.b}</span>`};
+const camel=ok=>`<svg class="cam ${ok?'hop':'nod'}" viewBox="0 0 90 74" aria-hidden="true"><g fill="none" stroke="#a9713a" stroke-width="5" stroke-linecap="round"><path d="M26 48v20M34 50v18M56 50v18M63 48v20"/><path d="M20 42q-7 4-6 13" stroke-width="2.5"/></g><path d="M18 44q2-14 14-15 6-17 15 0 12-1 18 8l3 9q-2 8-14 8H28q-9 0-10-10z" fill="#cf9350"/><g class="hd"><path d="M62 42q12 0 9-22" fill="none" stroke="#cf9350" stroke-width="8" stroke-linecap="round"/><path d="M66 12q9-5 17 3 3 5-2 7-7 2-15-1z" fill="#cf9350"/><path d="M68 12l-2-6 5 4z" fill="#a9713a"/><circle cx="74" cy="14" r="1.7" fill="#2b1a0d"/><path d="${ok?'M77 19q3 2 5-1':'M77 20q3-2 5 0'}" fill="none" stroke="#2b1a0d" stroke-width="1.3"/></g><path d="M33 30q14 6 28 1l2 9q-16 5-31 0z" fill="#a63d27"/></svg>`;
+const qname=k=>{const T=QTILES.find(q=>q[0]===k);return T?T[1]:`प्र.${k} ${Q[k].t}`};
+const keysOf=k=>{const T=QTILES.find(q=>q[0]===k);return k==='mix'?ALLK:T?T[2]:[+k]};
+function round(k){const all=keysOf(k).flatMap(x=>QUIZ[x].map((_,i)=>[x,i])),is=e=>!!P.m[hid(QUIZ[e[0]][e[1]][0])];
+ const n=k==='mix'?20:10,q=mix([...mix(all.filter(e=>!is(e))),...mix(all.filter(is))].slice(0,n));
+ return{k,q,o:q.map(()=>mix([0,1,2,3])),n:q.length,i:0,s:0,st:0,pts:0,bad:[],miss:[],nw:[],msg:'',end:0}}
+const pick=a=>a[Math.random()*a.length|0];
+function answer(j){const z=S.quiz,e=z.q[z.i],c=QUIZ[e[0]][e[1]],id=hid(c[0]);if(z.end||z.bad.includes(j))return;z.soft=SOFT.has(e[0]);const e0=z.end;z.got='';z.bonus=0;z.gain=0;
+ if(j===0){z.ok=1;z.end=1;const first=!z.bad.length;
+  if(first){const sets=QTILES.filter(t=>t[2]&&t[2].includes(e[0])).map(t=>[t[2],t[1]]);if(typeof e[0]==='number')sets.unshift([[e[0]],`प्र.${e[0]} ${Q[e[0]].t}`]);const old=sets.map(x=>lvl(x[0]));
+   z.gain=P.m[id]?2:10;P.m[id]=1;if(!e[2])z.s++;z.st++;if(z.st%3===0){z.gain+=5;z.bonus=1}
+   sets.forEach((x,i)=>{const v=lvl(x[0]);if(v>old[i]){z.nw=z.nw.filter(w=>w[0]!==x[1]);z.nw.unshift([x[1],v]);z.got=['','कांस्य','रजत','स्वर्ण'][v]+' — '+x[1]}});
+  }else{z.gain=5;z.st=0}
+  z.pts+=z.gain;P.pts+=z.gain;saveP();z.msg=first?pick(PRAISE):'देखा! दूसरे मौके में पकड़ लिया।';if(z.got)party();else{beep(660);beep(880,.12,.25)}}
+ else{z.bad.push(j);z.ok=0;z.st=0;if(z.bad.length===1){z.msg=pick(z.soft?SOFTMSG:FUNNY)}else{z.end=1;z.msg=pick(z.soft?SOFTMSG2:FUNNY2);if(!z.miss.some(m=>m[0]===e[0]&&m[1]===e[1]))z.miss.push([e[0],e[1]]);if(!e[2]){z.q.push([e[0],e[1],1]);z.o.push(mix([0,1,2,3]))}}
+  if(z.soft)beep(300,0,.2);else{beep(420,0,.14);beep(330,.13,.14);beep(220,.26,.35)}}
+ if(z.end&&!e0)GINTI.solved()}
+
+/* ---- पन्ने ---- */
+const V={
+q(n){const q=Q[n],g=grp(+n);return[`नियम · प्र.${n}`,`<div class="ask" style="background:${g[2]};color:${g[3]}"><small>${esc(q.t)} — ऐसे पूछें</small><p>${esc(q.ask)}</p></div><p class="for"><b>किसके लिए:</b> ${esc(q.who)}</p><div class="how"><h3>कैसे भरें</h3><ul>${li(q.how)}</ul></div>${q.warn.length?`<div class="warn"><h3>ध्यान दें</h3><ul>${li(q.warn)}</ul></div>`:''}${q.code?`<details><summary>कोड सूची — ${esc(CODES[q.code].t)}</summary><div class="ans">${codeBox(CODES[q.code])}</div></details>`:''}<div class="nav2"><div class="wrap"><button class="btn" data-go="qz-${n}">${S.quiz&&S.quiz.i<S.quiz.q.length&&S.quiz.k==n?'खेल पर लौटें':`इसके ${QUIZ[n].length} सवाल · खेलें`}</button></div></div>`]},
+qg(k){const T=QTILES.find(q=>q[0]===k);return[T[1],`<button class="btn" style="width:100%;margin-bottom:12px" data-go="qz-${k}">सब मिलाकर 10 सवाल खेलें</button><div class="pdfs">${T[2].map(n=>`<button data-go="qz-${n}" style="background:${T[4]};color:${T[5]}">प्र.${n} ${esc(Q[n].t)}${tag([n],1)}</button>`).join('')}</div>`]},
+medal(){const L=['अभी बाकी','कांस्य','रजत','स्वर्ण'];return['मेरे तमगे',`<div class="score">${medal(P.pts?3:0,46)}<div><b>${esc(rank().n)}</b><span>${P.pts} अंक · ${done(null).a}/${done(null).b} स्थितियाँ पक्की</span></div></div><p class="lab">तिहाई सवाल पहली बार में सही = कांस्य, दो-तिहाई = रजत, सभी = स्वर्ण।</p>${QTILES.filter(q=>q[2]).map(q=>`<h3 class="sec">${q[1]}</h3><div class="mrow">${(q[2].length>1?[q[2],...q[2].map(n=>[n])]:[q[2]]).map((K,i)=>{const v=lvl(K);return`<div>${medal(v,40)}<b>${K.length>1?'पूरा समूह':typeof K[0]==='number'?'प्र.'+K[0]:L[v]}</b><small>${done(K).a}/${done(K).b}</small></div>`}).join('')}</div>`).join('')}<div class="act"><button class="btn lt" id="wipe">अंक और तमगे मिटाएँ</button></div>`]},
+qz(k){let z=S.quiz;if(!z||z.k!==k)z=S.quiz=round(k);const nm=qname(k);
+ if(z.i>=z.q.length){const n=z.n,c=z.s,m=c===n?'पूरे सही! तोप की सलामी।':c>=n*.7?'शानदार खेल! थोड़ा और, और सब पक्का।':c>=n*.4?'अच्छी पकड़ बन रही है। एक दौर और?':'शुरुआत हो गई! हर दौर में जवाब आसान लगेंगे।';
+  return[nm,`<div class="res" style="background:#fff6e4;text-align:center">${medal(z.nw.length?z.nw[0][1]:c===n?3:c>=n*.7?2:1,84)}<h3 style="font-size:46px;color:var(--ok)">+${z.pts} अंक</h3><p style="font-weight:600;font-size:19px">पहली बार में सही: ${c}/${n}<br>${m}</p>${z.nw.map(w=>`<p class="out" style="margin:6px 0">नया तमगा: ${['','कांस्य','रजत','स्वर्ण'][w[1]]} — ${esc(w[0])}</p>`).join('')}<p>आप हैं <b>${esc(rank().n)}</b> (${P.pts} अंक)</p></div>
+  <div class="act"><button class="btn" style="flex:1" data-again="${k}">एक दौर और</button><button class="btn lt" style="flex:1" data-go="home">दूसरी टाइल</button></div>
+  ${z.miss.length?`<h3 class="sec">इन्हें एक बार पढ़ लें</h3>${z.miss.map(e=>{const c=QUIZ[e[0]][e[1]];return`<details><summary>${esc(c[0])}</summary><div class="ans"><p><b>${esc(c[1][0])}</b><br>${esc(c[2])}</p>${src(c[3])}${typeof e[0]==='number'?`<div class="act" style="margin-top:6px"><button class="btn lt" data-go="q-${e[0]}">नियम पढ़ें</button></div>`:''}</div></details>`}).join('')}`:''}`]}
+ const e=z.q[z.i],c=QUIZ[e[0]][e[1]];
+ return[nm,`<div class="lab" style="display:flex;justify-content:space-between"><span>सवाल ${z.i+1}/${z.q.length}${e[2]?' · दोबारा':''}</span><span>${z.st>1?`लगातार ${z.st} सही · `:''}+${z.pts} अंक</span></div><div class="prog"><i style="width:${z.i/z.q.length*100}%"></i></div>${typeof e[0]==='number'&&typeof k!=='number'&&!/^\d/.test(k)?`<div class="lab">प्र.${e[0]} ${esc(Q[e[0]].t)}</div>`:''}<p class="big">${esc(c[0])}</p>
+ <div class="opt">${z.o[z.i].map(j=>`<button data-ans="${j}" class="${z.end&&j===0?'right':z.bad.includes(j)?'wrong':''}" ${z.end||z.bad.includes(j)?'disabled':''}>${esc(c[1][j])}</button>`).join('')}</div><div style="height:${z.msg?220:0}px"></div>
+ ${z.msg?`<div class="sheet ${z.ok?'yes':'no'}" role="status"><div class="wrap"><div class="say2">${z.soft?'':camel(z.ok)}<div><b>${esc(z.msg)}</b>${z.end?`<span>${z.gain?`+${z.gain} अंक${z.bonus?' (लगातार सही का बोनस 5)':''}। `:''}${z.ok?'':`सही जवाब: <b style="display:inline;font-size:17px">${esc(c[1][0])}</b><br>`}${esc(c[2])}</span>${z.got?`<span class="new">नया तमगा: ${esc(z.got)}</span>`:''}`:'<span>एक मौका और! सही हुआ तो 5 अंक।</span>'}</div></div>${z.end?`<div class="act" style="margin-top:8px;flex-wrap:nowrap">${typeof e[0]==='number'?`<button class="btn lt" data-go="q-${e[0]}">नियम पढ़ें</button>`:''}<button class="btn" id="nxt" style="flex:1">${z.i<z.q.length-1?'अगला सवाल →':'परिणाम देखें'}</button></div>`:''}</div></div>`:''}`]}
+};
+function home(){const t=rank();$('score').innerHTML=`<div class="score">${medal(P.pts?3:0,42)}<div><b>${esc(t.n)}</b><span>${P.pts} अंक${t.x?` · अगला पद ${t.x-P.pts} अंक दूर`:''}</span></div><button id="snd" aria-pressed="${!mute()}" aria-label="आवाज़"><svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="${mute()?'M17 9l5 6M22 9l-5 6':'M17 9q2 3 0 6M20 7q3 5 0 10'}"/></svg></button></div>`;
+ $('tiles').innerHTML=QTILES.map(q=>`<button data-go="${q[0]==='medal'?'medal':/^g\d/.test(q[0])?'qg-'+q[0]:'qz-'+q[0]}" style="background:${q[4]};color:${q[5]}"><span class="top"><svg viewBox="0 0 24 24">${IC[q[3]]}</svg>${tag(q[2])}</span><span>${q[1]}</span></button>`).join('')}
+
+/* ---- ध्वनि और उत्सव ---- */
+let AC;const beep=(f,t=0,l=.16)=>{if(muted)return;try{AC??=new(window.AudioContext||webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+t;o.frequency.value=f;g.gain.setValueAtTime(.13,s);g.gain.exponentialRampToValueAtTime(.001,s+l);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+l)}catch{}};
+const party=()=>{[523,659,784,1047].forEach((f,i)=>beep(f,i*.12,.3));if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;$('fx').innerHTML=Array.from({length:44},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#a63d27','#26437f','#e39b2f','#1f6b3f'][i%4]};animation-delay:${Math.random()*.6}s"></i>`).join('');setTimeout(()=>$('fx').innerHTML='',2800)};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---- रास्ते ---- */
+const pos={};let cur='home';
+function render(keep){const h=location.hash.slice(1)||'home',[v,...r]=h.split('-');const ok=V[v]&&!(v==='q'&&!Q[r[0]])&&!(v==='qg'&&!/^g[0-6]$/.test(r[0]))&&!(v==='qz'&&!(QUIZ[r[0]]||/^(g[0-6]|mix)$/.test(r[0])));
+ $('home').hidden=ok;$('home').style.display=ok?'none':'';$('page').hidden=!ok;
+ if(ok){const x=V[v](...r);$('ttl').textContent=x[0];body.innerHTML=x[1]}else home();
+ cur=h;if(!keep)scrollTo(0,pos[h]||0)}
+let deep=0;
+addEventListener('hashchange',()=>{render()});
+document.addEventListener('scroll',()=>{pos[cur]=scrollY},{passive:true});
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go){const v=d.go.split('-')[0];pos[d.go]=0;if(v==='qz'&&S.quiz&&S.quiz.i>=S.quiz.q.length)S.quiz=null;deep++;go(d.go)}
+ else if(b.id==='back'){if(deep>0){deep--;history.back()}else go('home')}
+ else if(d.ans){answer(+d.ans);render(1)}
+ else if(b.id==='nxt'){const z=S.quiz;z.i++;z.bad=[];z.msg='';z.end=0;if(z.i>=z.q.length&&z.s>=z.n*.7)party();render(1);scrollTo(0,0)}
+ else if(d.again){S.quiz=round(d.again);render(1);scrollTo(0,0)}
+ else if(b.id==='snd'){muted=!muted;store.set('mute',muted);render(1);beep(660)}
+ else if(b.id==='wipe'){if(b.dataset.sure){P.pts=0;P.m={};saveP();S.quiz=null;render()}else{b.dataset.sure=1;b.textContent='पक्का? सब मिट जाएगा, दोबारा दबाएँ'}}
+});
+/* ---- डाउनलोड (इंस्टॉल) और गिनती ---- */
+const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(navigator.userAgent),ins=$('ins');let ask=null;
+if(app&&ios&&!GINTI.get('g.kholi',false))GINTI.set('g.kholi',1);
+GINTI.once('g.kholi','kholi');if(app)GINTI.once('g.download','download');GINTI.flush();
+const steps=ios?'Safari में नीचे “शेयर” का निशान दबाएँ, फिर “Add to Home Screen” चुनें।':'ऊपर कोने के तीन बिंदु ⋮ दबाएँ, फिर “Add to Home screen” या “Install app” चुनें। न दिखे तो लिंक Chrome में खोलें।';
+const shut=()=>{ins.hidden=true;store.set('dekha',1)};
+$('dl').hidden=app;if(!app&&!store.get('dekha',0)&&!location.hash)ins.hidden=false;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
+addEventListener('appinstalled',()=>{GINTI.once('g.download','download');$('dl').hidden=true;shut()});
+$('dl').onclick=()=>{if(ask)install();else{ins.hidden=false;$('insT').textContent=steps;$('insYes').hidden=true}};
+$('insYes').onclick=()=>{if(ask)install();else{$('insT').textContent=steps;$('insYes').hidden=true}};
+$('insNo').onclick=shut;addEventListener('hashchange',shut);
+async function install(){const p=ask;ask=null;p.prompt();const c=await p.userChoice;if(c.outcome==='accepted')$('insT').textContent='डाउनलोड हो रही है। थोड़ी देर में निशान मोबाइल की स्क्रीन पर दिखेगा।',$('insYes').hidden=true;else shut()}
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();
+}
+</script>
+</body></html>
